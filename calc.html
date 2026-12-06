@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我家幾坪要裝多大冷氣？｜冰川空調 坪數小工具</title>
+<meta name="description" content="拉一下坪數、勾一下房間狀況，馬上看建議的冷氣大小。澎湖冰川空調 小賴 0982-818-301，免費到府評估。">
+<meta property="og:title" content="我家幾坪，要裝多大的冷氣？｜冰川空調">
+<meta property="og:description" content="拉一下坪數，馬上看建議冷氣大小。不確定再找小賴免費到府評估！">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://lai9436.github.io/images/install-loft.jpg">
+<meta property="og:url" content="https://lai9436.github.io/calc.html">
+<link rel="canonical" href="https://lai9436.github.io/calc.html">
+<meta name="theme-color" content="#0b2a4a">
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b2a4a;--ice:#eaf6ff;--blue:#1677c9;--sky:#38b2f0;--warm:#ff7a1a;--warm-2:#e8650a;--line:#06c755;--ink:#1b2733;--muted:#5b6b7b}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:#fff;line-height:1.7;-webkit-font-smoothing:antialiased;min-height:100vh;background:linear-gradient(160deg,var(--navy),#0e3d6b)}
+img,svg{display:block;max-width:100%}
+.wrap{width:min(760px,100% - 32px);margin-inline:auto}
+header{padding:18px 0 4px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.logo b{font-size:1.15rem;font-weight:900;letter-spacing:.04em}
+.logo small{display:block;font-size:.72rem;color:#bfe6ff;line-height:1;margin-top:2px}
+h1{font-size:clamp(1.5rem,5.5vw,2.2rem);font-weight:900;line-height:1.3;margin:22px 0 6px}
+.lead{color:#cfe3f5;margin:0 0 22px}
+.box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:22px;padding:22px;display:grid;gap:22px}
+@media (min-width:720px){.box{grid-template-columns:1fr 1fr;padding:28px}}
+label.t{font-weight:700;display:block;margin-bottom:10px}
+.ping{display:flex;align-items:center;gap:12px}
+.ping input[type=range]{flex:1;accent-color:var(--sky);height:6px}
+.ping output{min-width:86px;text-align:center;font-size:1.5rem;font-weight:900;background:#fff;color:var(--navy);border-radius:12px;padding:4px 10px}
+.step-btns{display:flex;gap:8px;margin-top:10px}
+.step-btns button{flex:1;font:inherit;font-weight:700;font-size:1.1rem;padding:8px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;cursor:pointer}
+.opts{display:grid;gap:10px;margin-top:20px}
+.opts label{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.08);padding:12px 14px;border-radius:12px;cursor:pointer}
+.opts input{width:20px;height:20px;accent-color:var(--warm);flex:none}
+.result{background:#fff;color:var(--ink);border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:center}
+.result small{color:var(--muted)}
+.big{font-size:2.5rem;font-weight:900;color:var(--blue);line-height:1.2;margin:4px 0}
+.model{font-weight:700;color:var(--navy);font-size:1.08rem}
+.hint{margin-top:12px;font-size:.9rem;color:var(--muted);background:var(--ice);padding:10px 12px;border-radius:10px}
+.cta{display:grid;gap:10px;margin-top:16px}
+.btn{display:flex;justify-content:center;align-items:center;gap:8px;font-weight:700;text-decoration:none;padding:13px 18px;border-radius:999px;font-size:1.02rem;border:0;color:#fff}
+.btn svg{width:20px;height:20px}
+.btn-call{background:var(--warm);box-shadow:0 8px 20px rgba(255,122,26,.3)}
+.btn-line{background:var(--line);box-shadow:0 8px 20px rgba(6,199,85,.25)}
+.table{margin-top:26px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:18px 20px}
+.table h2{font-size:1.1rem;margin:0 0 10px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:7px 6px;text-align:left;border-bottom:1px solid rgba(255,255,255,.12)}
+th{color:#bfe6ff;font-weight:500}
+tr.on td{background:rgba(56,178,240,.25);font-weight:700}
+footer{text-align:center;font-size:.85rem;color:#a9c6e2;padding:26px 0 34px}
+footer a{color:#fff}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></symbol>
+    <symbol id="i-line" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 6-3.5 8.2-6 1.5-1.7 2.2-3.3 2.2-5C22.4 6.6 17.5 3 12 3Zm-3.8 10.5H6.3c-.3 0-.5-.2-.5-.5V9.1c0-.3.2-.5.5-.5s.5.2.5.5v3.4h1.4c.3 0 .5.2.5.5s-.2.5-.5.5Zm2-.5c0 .3-.2.5-.5.5s-.5-.2-.5-.5V9.1c0-.3.2-.5.5-.5s.5.2.5.5V13Zm4.6 0c0 .2-.1.4-.3.5h-.2c-.2 0-.3-.1-.4-.2l-2-2.7V13c0 .3-.2.5-.5.5s-.5-.2-.5-.5V9.1c0-.2.1-.4.3-.5h.2c.2 0 .3.1.4.2l2 2.7V9.1c0-.3.2-.5.5-.5s.5.2.5.5V13Zm3.1-2.5c.3 0 .5.2.5.5s-.2.5-.5.5h-1.4v.9h1.4c.3 0 .5.2.5.5s-.2.5-.5.5H16c-.3 0-.5-.2-.5-.5V9.1c0-.3.2-.5.5-.5h1.9c.3 0 .5.2.5.5s-.2.5-.5.5h-1.4v.9h1.4Z"/></symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="https://lai9436.github.io/" aria-label="冰川空調 官網">
+      <img src="images/logo.svg" alt="" width="40" height="40">
+      <span><b>冰川空調</b><small>冰川企業行・澎湖在地</small></span>
+    </a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>我家幾坪，要裝多大的冷氣？</h1>
+  <p class="lead">拉一下坪數、勾一下房間狀況，馬上看建議的冷氣大小。</p>
+
+  <div class="box">
+    <div>
+      <label class="t" for="ping">房間大小</label>
+      <div class="ping">
+        <input id="ping" type="range" min="2" max="30" step="1" value="5">
+        <output id="pingOut">5 坪</output>
+      </div>
+      <div class="step-btns">
+        <button type="button" id="minus" aria-label="少一坪">－ 1 坪</button>
+        <button type="button" id="plus" aria-label="多一坪">＋ 1 坪</button>
+      </div>
+      <div class="opts">
+        <label><input type="checkbox" class="bump">房間有西曬</label>
+        <label><input type="checkbox" class="bump">頂樓・鐵皮屋</label>
+        <label><input type="checkbox" class="bump">挑高・店面・人多或廚房旁</label>
+      </div>
+    </div>
+    <div class="result" aria-live="polite">
+      <small>建議冷氣能力</small>
+      <div class="big" id="rKw">2.8 kW</div>
+      <div class="model" id="rModel">約 1 噸・山田 28 型</div>
+      <div class="hint" id="rHint">坪數是一般住家的參考值，實際還要看格局、窗戶和隔熱。</div>
+      <div class="cta">
+        <a class="btn btn-line" id="shareLine" href="https://line.me/ti/p/od2tiU8few" target="_blank" rel="noopener"><svg><use href="#i-line"/></svg>LINE 問小賴</a>
+        <a class="btn btn-call" href="tel:0982818301"><svg><use href="#i-phone"/></svg>請小賴免費到府評估</a>
+        <a href="https://line.me/ti/p/od2tiU8few" target="_blank" rel="noopener" style="text-align:center;font-size:.88rem;color:var(--muted)">還沒加小賴 LINE？點這裡先加好友（ID：LAI9436）</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="table">
+    <h2>坪數對照表（一般住家參考）</h2>
+    <table>
+      <thead><tr><th>坪數</th><th>冷氣能力</th><th>約幾噸</th><th>山田機型</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+</main>
+
+<footer>
+  冰川空調・冰川企業行｜澎湖縣馬公市西文澳 101-6 號<br>
+  0982-818-301 小賴｜LINE：LAI9436｜<a href="https://lai9436.github.io/">看官網</a>
+</footer>
+
+<script>
+// 資料與官網 index.html 的坪數小工具相同（上限坪數 → 建議能力）；改一邊記得改另一邊
+const TABLE = [
+  {max:3,  kw:'2.3', ton:'0.8',  model:'山田 23 型'},
+  {max:5,  kw:'2.8', ton:'1',    model:'山田 28 型'},
+  {max:6,  kw:'3.6', ton:'1.26', model:'山田 36 型'},
+  {max:7,  kw:'4.1', ton:'1.42', model:'山田 41 型'},
+  {max:8,  kw:'5.0', ton:'1.8',  model:'山田 50 型'},
+  {max:10, kw:'6.3', ton:'2.24', model:'山田 63 型'},
+  {max:12, kw:'7.2', ton:'2.52', model:'山田 72 型'},
+  {max:15, kw:'8.5', ton:'3.0',  model:'山田 FN85／FN91'},
+  {max:18, kw:'10.0',ton:'3.6',  model:'山田 FN100R'},
+  {max:23, kw:'11.2',ton:'4.0',  model:'山田 FN112R'},
+  {max:28, kw:'14.0',ton:'5.0',  model:'山田 FN140'},
+  {max:30, kw:'16.0',ton:'6.0',  model:'山田 FN160'}
+];
+const $ = id => document.getElementById(id);
+const ping = $('ping'), out = $('pingOut'), bumps = [...document.querySelectorAll('.bump')];
+
+// 對照表
+$('tbody').innerHTML = TABLE.map((r, i) => {
+  const min = i ? TABLE[i-1].max + 1 : 1;
+  const range = min === r.max ? r.max + ' 坪' : (i ? min : '') + (i ? '～' : '') + r.max + ' 坪' + (i ? '' : '以下');
+  return `<tr data-i="${i}"><td>${range}</td><td>${r.kw} kW</td><td>${r.ton}</td><td>${r.model}</td></tr>`;
+}).join('');
+
+function calc(){
+  const p = +ping.value;
+  out.textContent = p + ' 坪';
+  const checked = bumps.filter(b => b.checked);
+  const extra = checked.length;
+  let i = TABLE.findIndex(r => p <= r.max) + extra;
+  const kw = $('rKw'), m = $('rModel'), h = $('rHint');
+  document.querySelectorAll('#tbody tr').forEach(tr => tr.classList.toggle('on', +tr.dataset.i === i));
+  let summary;
+  if (i >= TABLE.length){
+    kw.textContent = '要現場看';
+    m.textContent = '空間比較大，建議分兩台或改用吊隱式／商用機';
+    h.textContent = '這種情況小賴到現場評估最準，免費喔！';
+    summary = '現場評估';
+  } else {
+    const r = TABLE[i];
+    kw.textContent = r.kw + ' kW';
+    m.textContent = '約 ' + r.ton + ' 噸・' + r.model;
+    h.textContent = extra
+      ? '因為勾了 ' + extra + ' 項房間狀況，已往上加大 ' + extra + ' 級。實際以現場評估為準。'
+      : '坪數是一般住家的參考值，實際還要看格局、窗戶和隔熱。';
+    summary = r.kw + ' kW（' + r.model + '）';
+  }
+  // LINE 按鈕：帶上客人算出來的結果，方便直接傳給小賴
+  const conds = checked.map(b => b.parentElement.textContent.trim()).join('、');
+  const msg = '小賴你好，我家房間 ' + p + ' 坪' + (conds ? '（' + conds + '）' : '') + '，小工具建議 ' + summary + '，想請你幫我評估。';
+  $('shareLine').href = 'https://line.me/R/msg/text/?' + encodeURIComponent(msg);
+  $('shareLine').lastChild.textContent = '用 LINE 把結果傳給小賴';
+}
+ping.addEventListener('input', calc);
+bumps.forEach(b => b.addEventListener('change', calc));
+$('minus').addEventListener('click', () => { ping.value = +ping.value - 1; calc(); });
+$('plus').addEventListener('click', () => { ping.value = +ping.value + 1; calc(); });
+calc();
+</script>
+</body>
+</html>

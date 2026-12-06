@@ -33,6 +33,12 @@
     "addressCountry": "TW"
   },
   "areaServed": "澎湖縣",
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+    "opens": "08:30", "closes": "17:30"
+  }],
+  "aggregateRating": {"@type": "AggregateRating", "ratingValue": "5.0", "reviewCount": "11"},
   "sameAs": ["https://www.facebook.com/lai7601/"],
   "description": "澎湖在地冷氣安裝、清洗保養、洗衣機清洗、水塔清洗、二手家電買賣。"
 }
@@ -165,6 +171,14 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdro
 .quote .who{color:#a9cbe8;font-size:.95rem}
 .quote + .quote{margin-top:18px;background:#fff;color:var(--ink);border:1px solid #e6f0f9}
 .quote + .quote .who{color:var(--muted)}
+.gscore{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #e6f0f9;border-radius:18px;padding:16px 20px;margin-bottom:18px;box-shadow:var(--shadow);text-decoration:none}
+.gscore .num{font-size:2.4rem;font-weight:900;color:var(--navy);line-height:1}
+.gscore .stars{color:#fbbc04;font-size:1.25rem;letter-spacing:2px;line-height:1.2}
+.gscore small{display:block;color:var(--muted);font-size:.88rem}
+.gscore .go{margin-left:auto;font-weight:700;color:var(--blue);font-size:.92rem;white-space:nowrap}
+.greviews{display:grid;gap:10px;margin-top:18px}
+.greviews div{background:#fff;border:1px solid #e6f0f9;border-radius:14px;padding:12px 16px;font-weight:700;color:var(--navy)}
+.greviews span{display:block;font-weight:400;font-size:.85rem;color:var(--muted)}
 .motto{margin-top:22px;text-align:center;font-weight:900;font-size:1.3rem;color:var(--navy)}
 .motto span{color:var(--warm-2)}
 
@@ -403,6 +417,11 @@ footer a{color:#cfe3f5}
       </ol>
     </div>
     <div>
+      <a class="gscore reveal" href="https://maps.app.goo.gl/wLecKnZatXBusCJb7" target="_blank" rel="noopener">
+        <span class="num">5.0</span>
+        <span><span class="stars">★★★★★</span><small>Google 地圖評價・11 則評論</small></span>
+        <span class="go">看評論 ›</span>
+      </a>
       <div class="quote reveal">
         <div class="mark">“</div>
         <p>師傅真的很細心，連旁邊都幫忙收拾得乾乾淨淨！</p>
@@ -412,6 +431,10 @@ footer a{color:#cfe3f5}
         <div class="mark">“</div>
         <p>以後喝咖啡有冷氣吹了！</p>
         <div class="who">— 通樑咖啡店・商用冷氣安裝（老闆還請我們喝咖啡）</div>
+      </div>
+      <div class="greviews">
+        <div class="reveal">「買冷氣找小賴，貼心親切服務好！」<span>Google 評論 ★★★★★</span></div>
+        <div class="reveal">「老闆親切，服務👍👍」<span>Google 評論 ★★★★★</span></div>
       </div>
       <div class="motto reveal">買便宜價格，<span>不如買安心</span>。</div>
     </div>
@@ -542,6 +565,7 @@ footer a{color:#cfe3f5}
       <div class="contact-item"><div class="ic"><svg><use href="#i-phone"/></svg></div><div><small>預約專線</small><a href="tel:0982818301"><b>0982-818-301 小賴</b></a></div></div>
       <div class="contact-item"><div class="ic"><svg><use href="#i-line"/></svg></div><div><small>LINE ID</small><a href="https://line.me/ti/p/~LAI9436" target="_blank" rel="noopener"><b>LAI9436</b></a></div></div>
       <div class="contact-item"><div class="ic"><svg><use href="#i-pin"/></svg></div><div><small>店址</small><b>澎湖縣馬公市西文澳 101-6 號</b><small>新法院後門正對面・台電公司附近</small><a href="https://maps.app.goo.gl/wLecKnZatXBusCJb7" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;font-weight:700;color:var(--blue);font-size:.95rem">📍 用 Google 地圖導航 ›</a></div></div>
+      <div class="contact-item"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><div><small>營業時間</small><b>週一～週六 08:30–17:30</b><small>週日公休</small></div></div>
       <div class="contact-item"><div class="ic"><svg><use href="#i-fb"/></svg></div><div><small>Facebook 粉絲專頁</small><a href="https://www.facebook.com/lai7601/" target="_blank" rel="noopener"><b>冰川企業行</b></a></div></div>
       <div class="cta">
         <a class="btn btn-call" href="tel:0982818301"><svg><use href="#i-phone"/></svg>立即撥打</a>
@@ -559,7 +583,7 @@ footer a{color:#cfe3f5}
 <footer>
   <div class="wrap">
     <div class="row">
-      <div><b>冰川空調・冰川企業行</b><br>澎湖縣馬公市西文澳 101-6 號｜0982-818-301 小賴｜LINE：LAI9436</div>
+      <div><b>冰川空調・冰川企業行</b><br>澎湖縣馬公市西文澳 101-6 號｜0982-818-301 小賴｜LINE：LAI9436<br>營業時間：週一～週六 08:30–17:30（週日公休）</div>
       <div><a href="https://www.facebook.com/lai7601/" target="_blank" rel="noopener">Facebook 粉絲專頁</a></div>
     </div>
     <div class="tags">#冰川空調 #山田空調 #萬士益冷氣 #澎湖冷氣 #澎湖空調小賴 #冷氣安裝 #冷氣清洗</div>

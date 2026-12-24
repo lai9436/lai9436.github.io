@@ -80,6 +80,8 @@ h2{font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:900;color:var(--navy)}
 .btn-call{background:var(--warm);color:#fff;box-shadow:0 8px 20px rgba(255,122,26,.35)}
 .btn-call:hover{background:var(--warm-2)}
 .btn-line{background:var(--line);color:#fff;box-shadow:0 8px 20px rgba(6,199,85,.3)}
+.btn-book{background:#1665a8;color:#fff;box-shadow:0 8px 20px rgba(11,42,74,.3)}
+.btn-book:hover{background:#0f5590}
 .btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.4)}
 .btn svg{width:20px;height:20px}
 
@@ -282,6 +284,7 @@ footer a{color:#cfe3f5}
 .mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(8px);box-shadow:0 -6px 20px rgba(11,42,74,.12)}
 .mbar a{flex:1;justify-content:center;padding:13px 10px;font-size:1rem}
 @media (max-width:860px){.mbar{display:flex}}
+@media (max-width:480px){.mbar{gap:8px;padding-left:8px;padding-right:8px}.mbar a{padding:13px 4px;gap:5px;white-space:nowrap}.mbar .btn svg{width:18px;height:18px}}
 
 /* reveal */
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
@@ -295,7 +298,8 @@ footer a{color:#cfe3f5}
 <!-- 共用圖示 -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></symbol>
+    <symbol id="i-form" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm3 6h6M9 13h6M9 17h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></symbol>
     <symbol id="i-line" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 6-3.5 8.2-6 1.5-1.7 2.2-3.3 2.2-5C22.4 6.6 17.5 3 12 3Zm-3.8 10.5H6.3c-.3 0-.5-.2-.5-.5V9.1c0-.3.2-.5.5-.5s.5.2.5.5v3.4h1.4c.3 0 .5.2.5.5s-.2.5-.5.5Zm2-.5c0 .3-.2.5-.5.5s-.5-.2-.5-.5V9.1c0-.3.2-.5.5-.5s.5.2.5.5V13Zm4.6 0c0 .2-.1.4-.3.5h-.2c-.2 0-.3-.1-.4-.2l-2-2.7V13c0 .3-.2.5-.5.5s-.5-.2-.5-.5V9.1c0-.2.1-.4.3-.5h.2c.2 0 .3.1.4.2l2 2.7V9.1c0-.3.2-.5.5-.5s.5.2.5.5V13Zm3.1-2.5c.3 0 .5.2.5.5s-.2.5-.5.5h-1.4v.9h1.4c.3 0 .5.2.5.5s-.2.5-.5.5H16c-.3 0-.5-.2-.5-.5V9.1c0-.3.2-.5.5-.5h1.9c.3 0 .5.2.5.5s-.2.5-.5.5h-1.4v.9h1.4Z"/></symbol>
     <symbol id="i-flake" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v20M4.9 6l14.2 12M19.1 6 4.9 18M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
@@ -343,6 +347,7 @@ footer a{color:#cfe3f5}
         <div class="cta">
           <a class="btn btn-call" href="tel:0982818301"><svg><use href="#i-phone"/></svg>打給小賴 0982-818-301</a>
           <a class="btn btn-line" href="https://line.me/ti/p/od2tiU8few" target="_blank" rel="noopener"><svg><use href="#i-line"/></svg>加 LINE 詢問</a>
+          <a class="btn btn-book" href="form.html"><svg><use href="#i-form"/></svg>線上預約</a>
         </div>
       </div>
       <div class="hero-art">
@@ -571,6 +576,7 @@ footer a{color:#cfe3f5}
       <div class="cta">
         <a class="btn btn-call" href="tel:0982818301"><svg><use href="#i-phone"/></svg>立即撥打</a>
         <a class="btn btn-line" href="https://line.me/ti/p/od2tiU8few" target="_blank" rel="noopener"><svg><use href="#i-line"/></svg>加 LINE</a>
+        <a class="btn btn-book" href="form.html"><svg><use href="#i-form"/></svg>線上預約</a>
       </div>
     </div>
     <div class="map reveal">
@@ -595,6 +601,7 @@ footer a{color:#cfe3f5}
 <div class="mbar">
   <a class="btn btn-call" href="tel:0982818301"><svg><use href="#i-phone"/></svg>打電話</a>
   <a class="btn btn-line" href="https://line.me/ti/p/od2tiU8few" target="_blank" rel="noopener"><svg><use href="#i-line"/></svg>加 LINE</a>
+  <a class="btn btn-book" href="form.html"><svg><use href="#i-form"/></svg>線上預約</a>
 </div>
 
 <script>

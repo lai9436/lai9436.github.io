@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>預約填寫｜冰川空調</title>
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#16222e;font:17px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+header{background:#0b2a4a;color:#fff;padding:22px 18px}
+header>div,main{max-width:560px;margin:auto}
+header h1{font-size:25px;line-height:1.25;margin:0 0 4px}header p{margin:0;color:#cfe3f5;font-size:15px}
+main{padding:6px 18px 48px}
+fieldset{border:0;padding:0;margin:26px 0 0}
+legend{font-weight:700;font-size:19px;padding:0;margin-bottom:4px}
+label.f{display:block;margin-top:14px;font-weight:600}
+label.f small,.hint{font-weight:400;color:#51616f;font-size:14px}
+input:not([type=checkbox]):not([type=radio]),select,textarea{display:block;width:100%;min-height:50px;margin-top:5px;padding:11px 13px;font:inherit;color:inherit;background:#fff;border:1.5px solid #9fb0bf;border-radius:10px}
+textarea{min-height:92px}
+:focus-visible{outline:3px solid #1677c9;outline-offset:2px}
+.picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:9px}
+.picks label{display:flex;align-items:center;gap:9px;min-height:50px;padding:8px 12px;border:1.5px solid #9fb0bf;border-radius:10px;cursor:pointer}
+.picks label:has(:checked){border-color:#1677c9;background:#eaf6ff;font-weight:700}
+input[type=checkbox],input[type=radio]{width:21px;height:21px;flex:none;accent-color:#1677c9;margin:0}
+.ok{display:flex;gap:11px;align-items:flex-start;margin-top:14px;font-size:16px}.ok input{margin-top:3px}
+button{width:100%;min-height:56px;margin-top:22px;border:0;border-radius:12px;background:#c94f00;color:#fff;font-family:inherit;font-weight:700;font-size:19px;line-height:1;cursor:pointer}
+button:disabled{opacity:.6}
+#err{color:#b3261e;font-weight:700;margin:14px 0 0}
+.trap{position:absolute;left:-9999px}
+.contact a{display:block;text-align:center;padding:14px;border-radius:12px;font-weight:700;text-decoration:none;margin-top:12px}
+.tel{background:#0b2a4a;color:#fff}.line{background:#047a35;color:#fff}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div><h1>冰川空調　預約填寫</h1><p>大約 1 分鐘。送出後小賴會打電話或用 LINE 跟您約時間。</p></div></header>
+<main>
+<form id="form" novalidate>
+<fieldset><legend>需要什麼服務？</legend><span class="hint">可以選很多個</span><div class="picks" id="services"></div></fieldset>
+
+<fieldset><legend>機器狀況</legend>
+<label class="f" for="qty">幾台？ <small>不確定可以空著</small><input id="qty" inputmode="numeric" maxlength="10"></label>
+<label class="f" for="model">廠牌或型號 <small>知道再填</small><input id="model" maxlength="80"></label>
+<label class="f" for="ours">冷氣是小賴裝的嗎？<select id="ours"><option value="">跟冷氣無關／不填</option><option>是</option><option>不是</option><option>不確定</option></select></label>
+<label class="f" for="note">想先跟小賴說的 <small>例如漏水、不冷、有怪味</small><textarea id="note" maxlength="500"></textarea></label>
+</fieldset>
+
+<fieldset><legend>怎麼聯絡您？</legend>
+<label class="f" for="name">怎麼稱呼您<input id="name" autocomplete="name" maxlength="40" required></label>
+<label class="f" for="phone">電話<input id="phone" type="tel" autocomplete="tel" maxlength="20" required></label>
+<label class="f" for="line">LINE 名稱 <small>有加小賴 LINE 再填</small><input id="line" maxlength="40"></label>
+<label class="f" for="area">在哪一區？<select id="area"><option value="">請選</option><option>馬公</option><option>湖西</option><option>白沙</option><option>西嶼</option><option>望安</option><option>七美</option></select></label>
+<label class="f" for="address">地址 <small>到府用，也可以電話再說</small><input id="address" autocomplete="street-address" maxlength="120"></label>
+<label class="f" for="place">這裡是<select id="place"><option>住家</option><option>民宿</option><option>店家／辦公室</option><option>餐飲店</option><option>機關／學校</option></select></label>
+<label class="f" for="when">什麼時候方便？ <small>例如平日下午、這週六早上</small><input id="when" maxlength="120"></label>
+</fieldset>
+
+<label class="ok"><input type="checkbox" id="agree"><span>我同意冰川空調用這些資料來聯絡、報價、施工和售後服務。資料存在本店的 Google 試算表，不會賣給別人；想刪除，跟小賴說一聲就好。</span></label>
+<label class="ok"><input type="checkbox" id="remind"><span>該保養的時候提醒我（不勾也可以預約）</span></label>
+<div class="trap" aria-hidden="true"><label>網站<input id="website" tabindex="-1" autocomplete="off"></label></div>
+<p id="err" role="alert" hidden></p>
+<button id="send">送出</button>
+</form>
+
+<section id="done" class="contact" hidden tabindex="-1"><h2>收到了，謝謝您！</h2><p>小賴會盡快跟您聯絡。<br>有照片（機器、漏水的地方）可以直接傳 LINE，估得更準。</p></section>
+<section class="contact"><p class="hint" style="margin:26px 0 0">不想填表，直接找小賴也可以：</p>
+<a class="line" href="https://line.me/ti/p/od2tiU8few" target="_blank" rel="noopener">加 LINE（ID：LAI9436）</a>
+<a class="tel" href="tel:0982818301">打電話 0982-818-301</a></section>
+</main>
+<script>
+{
+// Apps Script 公開版的網址（只收表單，看不到任何資料）
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbw4EEhvTOlOt_7YtXKPbbk2HHiHaaPDTzrJ_DPIciv9VMn-5-OzpMj4oN4DAtCaXZC2/exec';
+const $ = i => document.getElementById(i);
+const SERVICES = ['冷氣清洗','冷氣安裝／換新','冷氣移機','冷氣維修','洗衣機清洗','水塔清洗','沙發清洗','床墊清洗','其他'];
+$('services').innerHTML = SERVICES.map((s,i)=>`<label><input type="checkbox" id="s${i}" value="${s}">${s}</label>`).join('');
+const k = new URLSearchParams(location.search).get('k') || '';
+const send = window.demoSend || (async data => {
+  // text/plain 才不會觸發瀏覽器的跨站預檢，Apps Script 不支援預檢
+  const r = await fetch(ENDPOINT, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(data)});
+  return r.json();
+});
+const fail = (msg, el) => { $('err').textContent = msg; $('err').hidden = false; if (el) el.focus(); };
+$('form').addEventListener('submit', async e => {
+  e.preventDefault(); $('err').hidden = true;
+  const data = {k, services:[...document.querySelectorAll('#services :checked')].map(x=>x.value), agree:$('agree').checked, remind:$('remind').checked};
+  for (const i of ['qty','model','ours','note','name','phone','line','area','address','place','when','website']) data[i] = $(i).value.trim();
+  if (!data.services.length) return fail('請選需要的服務', $('s0'));
+  if (!data.name) return fail('請填怎麼稱呼您', $('name'));
+  if (data.phone.replace(/\D/g,'').length < 9) return fail('電話好像少了幾碼，請再看一次', $('phone'));
+  if (!data.agree) return fail('請勾選同意，小賴才能聯絡您', $('agree'));
+  $('send').disabled = true; $('send').textContent = '送出中…';
+  try {
+    const r = await send(data);
+    if (!r.ok) fail(r.error || '沒有送出去，請再試一次');
+    else { $('form').hidden = true; $('done').hidden = false; $('done').focus(); scrollTo(0,0); }
+  } catch (x) { fail('沒有送出去。請檢查網路再按一次，或直接打 0982-818-301'); }
+  $('send').disabled = false; $('send').textContent = '送出';
+});
+}
+</script>
+</body>
+</html>
